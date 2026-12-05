@@ -21,6 +21,17 @@ pytest -q
 `outputs/report.html` is a single self-contained report (plots embedded). The run also writes
 `doe_results.csv`, a trained `surrogate.joblib`, and ready-to-run solver inputs in `outputs/cases/`.
 
+## Running on GitHub Actions
+
+`.github/workflows/ci.yml` runs on every push to `main`, every pull request, weekly (Mondays), and on demand
+(**Actions → pipeline → Run workflow**, optionally with another config path).
+
+1. `test`: installs the package and runs `pytest`.
+2. `run-pipeline`: runs the full `cae-ml pipeline`, posts the surrogate CV table to the job summary, and uploads
+   `outputs/` (report, DOE CSV, trained model, solver inputs) as the **cae-ml-outputs** artifact.
+3. `deploy-report` (optional): publishes `report.html` to GitHub Pages. Enable it with
+   Settings → Pages → Source = "GitHub Actions", then add a repository variable `DEPLOY_PAGES` = `true`.
+
 ## What each part does
 
 **Solver drivers** (`solvers/`): a shared `SolverRunner` writes inputs, then optionally launches the solver
