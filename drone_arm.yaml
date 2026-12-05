@@ -1,0 +1,35 @@
+# Parametric study of a hollow-tube drone arm (cantilever, tip thrust load).
+material:
+  name: CFRP tube (quasi-isotropic equivalent)
+  E: 70.0e+9        # Pa
+  rho: 1600.0      # kg/m^3
+  yield: 600.0e+6   # Pa
+
+# Design-of-experiments bounds for the surrogate
+design_space:
+  L:  [0.15, 0.40]     # arm length [m]
+  D:  [0.012, 0.030]   # outer diameter [m]
+  t:  [0.0008, 0.0030] # wall thickness [m]
+  F:  [5.0, 25.0]      # tip load (rotor thrust) [N]
+
+doe:
+  n_samples: 150
+  seed: 42
+  noise: 0.01        # 1 % relative scatter, mimics mesh / solver noise
+
+limits:
+  safety_factor: 1.5        # on yield
+  max_tip_deflection: 0.001 # m
+  min_f1: 200.0             # Hz, keep first bending mode away from rotor frequency
+
+mesh_study:
+  # characteristic element sizes (coarse -> fine) with constant ratio r
+  h: [0.04, 0.02, 0.01]
+  ratio: 2.0
+  nominal: {L: 0.25, D: 0.020, t: 0.002, F: 15.0}
+
+fault_detection:
+  fs: 5000
+  rpm: 6000
+  n_per_class: 150
+  seed: 7
